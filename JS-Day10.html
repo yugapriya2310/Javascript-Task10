@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h4>Task 1:Create an array of employees with name, age, and position.</h4>
+    <script>
+        const employees = [
+            {
+                name: "Chithra",
+                age: 20,
+                position: "Software Engineer"
+            },
+            {
+                name: "Mohan",
+                age: 45,
+                position: "Project Manager"
+            },
+            {
+                name: "Arun",
+                age: 28,
+                position: "UX Designer"
+            },
+            {
+                name: "Diana ",
+                age: 35,
+                position: "Data Scientist"
+            }
+        ];
+        console.log(employees[0].name);
+        document.write("<strong>Employee Name:</strong>\n", employees[0].name + "<br>");
+        console.log(employees[1].position);
+        document.write("<strong>Position:</strong>\n", employees[1].position);
+    </script>
+    <hr>
+    <h4>Task 2:Fetch and display a list of products from an API.</h4>
+    <h1>Products</h1>
+    <div id="product-list"></div>
+    <script>
+        // Example API (Fake Store API) 
+        const apiUrl = "https://fakestoreapi.com/products";
+        async function fetchProducts() {
+            try {
+                const response = await fetch(apiUrl);
+                const products = await response.json();
+                const productList = document.getElementById("product-list");
+                productList.innerHTML = "";
+                // Clear previous content
+                products.forEach(product => {
+                    const productDiv = document.createElement("div");
+                    productDiv.className = "product";
+                    productDiv.innerHTML = ` <img src="${product.image}" alt="${product.title}"> 
+                 <h3>${product.title}</h3> 
+                 <p>${product.description.substring(0, 100)}...</p> 
+                 <strong>$${product.price}</strong> `;
+                    productList.appendChild(productDiv);
+                });
+            } catch (error) {
+                console.error("Error fetching products:", error);
+            }
+        }
+        // Call the function 
+        fetchProducts(); 
+    </script>
+    <hr>
+    <h4>Task 3:Sort an array of objects by age in ascending order.</h4>
+    <script>
+        const people = [
+            { name: "Ramesh", age: 25 },
+            { name: "Babu", age: 20 },
+            { name: "Chandran", age: 30 }
+        ];
+        people.sort((a, b) => a.age - b.age);
+        console.log(people);
+        const jsonstring = JSON.stringify(people);
+        document.write(jsonstring);
+    </script>
+    <hr>
+    <h4>Task 4:Filter an array to show only students with grade 'A'. </h4>
+    <script>
+        const students = [
+            { name: "Priya", grade: "A" },
+            { name: "Selvi", grade: "B" },
+            { name: "Aathithya", grade: "A" },
+            { name: "Vijay", grade: "C" }];
+
+        const topStudents = students.filter(student => student.grade === "A");
+        console.log(topStudents);
+        const topstud = JSON.stringify(topStudents);
+        document.write(topstud);
+    </script>
+    <hr>
+    <h4>Task 5:Find a specific product in an array by name. </h4>
+    <script>
+        const products = [
+            { id: 1, name: "Laptop", price: 1200 },
+            { id: 2, name: "Phone", price: 800 },
+            { id: 3, name: "Tablet", price: 600 }];
+
+        function findProductByName(name) {
+            return products.find(product => product.name.toLowerCase() === name.toLowerCase());
+        }
+        const result = findProductByName("Phone");
+        if (result) {
+            console.log("Product found:", result);
+            const prod = JSON.stringify(result)
+            document.write("Product found:\n", prod)
+        } else {
+            console.log("Product not found");
+            document.write("Product not found");
+        }
+    </script>
+    <hr>
+    <h4>Task 6:Convert an array of objects to only an array of names. </h4>
+    <script>
+        const nameofpeople = [
+            { name: "Anand", age: 25 },
+            { name: "Bindu", age: 30 },
+            { name: "Clara", age: 35 }
+        ];
+
+        const names = nameofpeople.map(person => person.name);
+        console.log(names);
+        document.write(names);
+    </script>
+    <hr>
+    <h4>Task 7:Modify an object inside an array and update its value.</h4>
+    <script>
+        let users = [
+            { id: 1, name: "Priya", role: "Developer" },
+            { id: 2, name: "Alex", role: "Designer" },
+            { id: 3, name: "Sam", role: "Manager" }
+        ];
+        let user = users.find(u => u.id === 2);
+        if (user) {
+            user.role = "Lead Designer";
+        }
+        console.log(users);
+        const updateuser = JSON.stringify(users);
+        document.write(updateuser);
+    </script>
+    <hr>
+    <h4>Task 8:Count how many objects meet a specific condition.</h4>
+    <script>
+        const findcount = [
+            { name: "Anand", age: 25 },
+            { name: "Bindu", age: 17 },
+            { name: "Clara", age: 35 }
+        ];
+        const count = findcount.filter(findcount => findcount.age >= 18).length;
+        console.log(count);
+        document.write("The No. of Count:\n", count);
+    </script>
+    <hr>
+    <h4>Task 9:Implement a search function to find objects dynamically.</h4>
+    <script>
+        const products1 = [
+            { id: 1, name: "Laptop", category: "Electronics" },
+            { id: 2, name: "Chair", category: "Furniture" },
+            { id: 3, name: "Phone", category: "Electronics" },
+            { id: 4, name: "Table", category: "Furniture" }
+        ];
+        function searchObjects(array, key, value) {
+            return array.filter(obj => obj[key].toString().toLowerCase().includes(value.toLowerCase())
+            );
+        }
+        console.log(searchObjects(products1, "name", "lap"));
+        const Z = JSON.stringify(searchObjects(products1, "name", "lap"));
+        document.write(Z);
+    </script>
+    <hr>
+    <h4>Task 10:Group objects based on a property value.</h4>
+    <script>
+        const peopleofage = [
+            { name: "Aaradhya", age: 25, city: "Chennai" },
+            { name: "Mithran", age: 30, city: "Dindugal" },
+            { name: "Lakshmi", age: 25, city: "Chennai" },
+            { name: "Muthu", age: 30, city: "Coimbatore" },
+            { name: "Eva", age: 25, city: "Salem" }
+        ];
+        const groupedByAge = peopleofage.reduce((acc, person) => {
+            const key = person.age;
+            if (!acc[key]) {
+                acc[key] = [];
+            }
+            acc[key].push(person);
+            return acc;
+        }, {});
+        console.log(groupedByAge);
+        const X = JSON.stringify(groupedByAge);
+        document.write(X);
+    </script>
+    <hr>
+    <h4>Task 11:Remove a specific object from an array by property</h4>
+    <script>
+        let Spuser = [
+            { id: 1, name: "Nandhini" },
+            { id: 2, name: "Sri" },
+            { id: 3, name: "Maha" }
+        ];
+
+        Spuser = Spuser.filter(Spuser => Spuser.id !== 2);
+        console.log(Spuser);
+        const Y = JSON.stringify(Spuser);
+        document.write(Y);
+    </script>
+    <hr>
+    <h4>Task 12:Add new objects dynamically to an array.</h4>
+    <script>
+        let addusers = [];
+        // Add new objects dynamically 
+        addusers.push({ id: 1, name: "Priya" });
+        addusers.push({ id: 2, name: "Vijay" });
+        console.log(addusers);
+        const XY = JSON.stringify(addusers);
+        document.write(XY);
+    </script>
+    <hr>
+    <h4>Task 13:Merge two arrays of objects.</h4>
+    <script>
+        const arr1 = [
+            { id: 1, name: "Chithra" },
+            { id: 2, name: "Vinothini" }
+        ];
+        const arr2 = [
+            { id: 3, name: "Chandra" },
+            { id: 4, name: "Dinesh" }
+        ];
+        const merged = [...arr1, ...arr2];
+        console.log(merged);
+        const mergearray = JSON.stringify(merged);
+        document.write(mergearray);
+    </script>
+    <hr>
+    <h4>Task 14:Clone an array of objects without affecting the original</h4>
+    <script>
+        const original = [
+            { id: 1 },
+            { id: 2 }
+        ];
+        const cloned = structuredClone(original);
+        cloned[0].id = 50;
+        console.log(original);
+        console.log(cloned);
+        const xyz = JSON.stringify(cloned);
+        document.write(xyz);
+    </script>
+    <hr>
+    <h4>Task 15:Create a function to calculate the total stock in an inventory.</h4>
+    <script>
+        // Function to calculate total stock
+        function calculateTotalStock(inventory) {
+            return inventory.reduce((total, item) => {
+                return total + (item.quantity || 0);
+            }, 0);
+        }
+
+        const inventory = [
+            { name: "Laptop", quantity: 10 },
+            { name: "Mouse", quantity: 25 },
+            { name: "Keyboard", quantity: 15 },
+            { name: "Monitor", quantity: 8 }
+        ];
+        console.log("Total stock:", calculateTotalStock(inventory));
+        document.write("Total stock:", calculateTotalStock(inventory));
+    </script>
+
+</body>
+
+</html>
